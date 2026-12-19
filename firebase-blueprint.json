@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Submission": {
+      "title": "Submission",
+      "description": "Creative writing submission for the festival.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["خاطرة", "قصيدة", "رسالة إلى اللغة العربية", "عبارة أدبية", "تأمل لغوي", "نص من إبداعي"]
+        },
+        "content": { "type": "string", "minLength": 20, "maxLength": 4000 },
+        "wordCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "referenceCode": { "type": "string", "pattern": "^SUB2026-[A-Z0-9]{6,10}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "title", "category", "content", "wordCount", "status", "referenceCode", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Electronic participation certificate strictly bound to a real submission.",
+      "type": "object",
+      "properties": {
+        "submissionId": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "participantName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "submissionTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "verificationCode": { "type": "string", "pattern": "^CERT-2026-[A-Z0-9]{6,10}$" },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["submissionId", "participantName", "submissionTitle", "category", "verificationCode", "issuedAt"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "Verified Arabic language news article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "category": { "type": "string", "maxLength": 80 },
+        "sourceName": { "type": "string", "maxLength": 120 },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "category", "sourceName", "sourceUrl", "publishedDate", "createdAt"]
+    },
+    "Poem": {
+      "title": "Poem",
+      "description": "Arabic poem or verse in the festival diwan.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "poet": { "type": "string", "maxLength": 100 },
+        "poetBio": { "type": "string", "maxLength": 400 },
+        "era": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 60 },
+        "sadr": { "type": "string", "maxLength": 240 },
+        "ajuz": { "type": "string", "maxLength": 240 },
+        "verses": { "type": "string", "maxLength": 2500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "poet", "poetBio", "era", "category", "sadr", "ajuz", "verses", "createdAt"]
+    },
+    "Fact": {
+      "title": "Fact",
+      "description": "Encyclopedia linguistic fact.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 900 },
+        "category": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "createdAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Quiz challenge question.",
+      "type": "object",
+      "properties": {
+        "prompt": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 60 },
+        "difficulty": { "type": "string", "enum": ["سهل", "متوسط", "صعب"] },
+        "type": { "type": "string", "enum": ["choice", "boolean"] },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["prompt", "category", "difficulty", "type", "options", "correctIndex", "explanation", "createdAt"]
+    },
+    "MemoryPair": {
+      "title": "MemoryPair",
+      "description": "Memory matching game pair.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["معنى", "ضد", "حرف", "مثل"] },
+        "difficulty": { "type": "string", "enum": ["سهل", "متوسط", "صعب"] },
+        "first": { "type": "string", "maxLength": 120 },
+        "second": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "difficulty", "first", "second", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Exhibition photo or video item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 80 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "author": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "mediaType", "mediaUrl", "author", "createdAt"]
+    },
+    "WordWallEntry": {
+      "title": "WordWallEntry",
+      "description": "Community favorite Arabic word.",
+      "type": "object",
+      "properties": {
+        "word": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "author": { "type": "string", "maxLength": 60 },
+        "likes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["word", "reason", "author", "likes", "createdAt"]
+    },
+    "WordOfDay": {
+      "title": "WordOfDay",
+      "description": "Word of the Day entry.",
+      "type": "object",
+      "properties": {
+        "word": { "type": "string", "maxLength": 50 },
+        "meaning": { "type": "string", "maxLength": 400 },
+        "synonym": { "type": "string", "maxLength": 100 },
+        "antonym": { "type": "string", "maxLength": 100 },
+        "origin": { "type": "string", "maxLength": 400 },
+        "example": { "type": "string", "maxLength": 300 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["word", "meaning", "synonym", "antonym", "origin", "example", "dateKey", "createdAt"]
+    },
+    "PlatformStats": {
+      "title": "PlatformStats",
+      "description": "Aggregate festival counters.",
+      "type": "object",
+      "properties": {
+        "totalVisits": { "type": "integer" },
+        "totalGamesPlayed": { "type": "integer" },
+        "totalSubmissions": { "type": "integer" },
+        "totalCertificates": { "type": "integer" }
+      },
+      "required": ["totalVisits", "totalGamesPlayed", "totalSubmissions", "totalCertificates"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized festival administrator.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["teacher", "principal", "admin"] }
+      },
+      "required": ["email", "displayName", "role"]
+    }
+  },
+  "firestore": {
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Creative writing submissions moderated by admins."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Electronic participation certificates uniquely keyed by submissionId."
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Verified Arabic language news."
+    },
+    "/poems/{poemId}": {
+      "schema": { "$ref": "#/entities/Poem" },
+      "description": "Poetry diwan entries."
+    },
+    "/facts/{factId}": {
+      "schema": { "$ref": "#/entities/Fact" },
+      "description": "Encyclopedia facts about Arabic."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Arabic language challenge quiz questions."
+    },
+    "/memoryPairs/{pairId}": {
+      "schema": { "$ref": "#/entities/MemoryPair" },
+      "description": "Arabic memory game matching pairs."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Festival photo and video gallery."
+    },
+    "/wordWall/{wordId}": {
+      "schema": { "$ref": "#/entities/WordWallEntry" },
+      "description": "Community favorite Arabic word wall."
+    },
+    "/wordOfDay/{wordId}": {
+      "schema": { "$ref": "#/entities/WordOfDay" },
+      "description": "Daily featured Arabic vocabulary."
+    },
+    "/stats/{statId}": {
+      "schema": { "$ref": "#/entities/PlatformStats" },
+      "description": "Aggregate festival counters."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized festival administrator records."
+    }
+  }
+}

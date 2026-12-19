@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amiri", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #fbf8f3;
+  --color-warm: #f5efe6;
+  --color-parchment: #ede5d8;
+  --color-sand: #dfd3c0;
+  --color-ink: #231b16;
+  --color-ink-muted: #5c4f43;
+  --color-ink-soft: #817264;
+  --color-burgundy: #6e2133;
+  --color-burgundy-dark: #541625;
+  --color-gold: #b08a42;
+  --color-gold-light: #d7be83;
+  --color-olive: #4f5d3a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #fbf8f3;
+    color: #231b16;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fbf8f3;
+    color: #231b16;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle Islamic geometric lattice background */
+.lattice-pattern {
+  background-image:
+    radial-gradient(circle at 0 0, transparent 16px, rgba(176, 138, 66, 0.065) 16.5px, transparent 17.5px),
+    radial-gradient(circle at 36px 36px, transparent 16px, rgba(110, 33, 51, 0.045) 16.5px, transparent 17.5px),
+    linear-gradient(45deg, rgba(176, 138, 66, 0.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(79, 93, 58, 0.03) 25%, transparent 25%);
+  background-size: 72px 72px;
+}
+
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(176, 138, 66, 0.55), transparent);
+}
+
+@keyframes floatLetter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(4deg);
+    opacity: 0.28;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulseMatch {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-float-letter {
+  animation: floatLetter var(--float-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-match-pop {
+  animation: pulseMatch 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D card flip for Memory Game */
+.memory-card-perspective {
+  perspective: 1000px;
+}
+
+.memory-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-letter,
+  .animate-fade-up,
+  .animate-match-pop {
+    animation: none !important;
+  }
+  .memory-card-inner {
+    transition: none !important;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5efe6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc2af;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b08a42;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "بحروفنا نرتقي",
+  "description": "منصة رقمية احتفالية تفاعلية لليوم العالمي للغة العربية 2026 تحت شعار: اللغة العربية والتنوع الثقافي: الاحتفاء بالحوار والتفاهم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
