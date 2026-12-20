@@ -61,7 +61,7 @@ export function GalleryView({
                 : 'text-[#5C4F43] hover:text-[#231B16]'
             }`}
           >
-            المشاركات الكتابية المعتمدة ({approvedSubmissions.length})
+            المشاركات الكتابية ({approvedSubmissions.length})
           </button>
         </div>
 
@@ -150,10 +150,16 @@ export function GalleryView({
               className="bg-white border border-[#EDE5D8] p-7 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-[#817264] mb-3">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#817264] mb-3">
                   <span className="text-[#4F5D3A] font-medium">{sub.category}</span>
-                  <span className="font-mono" dir="ltr">
-                    {sub.referenceCode}
+                  <span
+                    className={
+                      sub.status === 'approved'
+                        ? 'text-[#4F5D3A] font-medium'
+                        : 'text-[#B08A42] font-medium'
+                    }
+                  >
+                    {sub.status === 'approved' ? 'معتمدة' : 'مشاركة جديدة'}
                   </span>
                 </div>
                 <h3 className="font-display text-2xl font-bold text-[#6E2133] mb-3">

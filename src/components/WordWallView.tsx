@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Heart, Loader2, Send } from 'lucide-react';
 import { addWordWallEntry, likeWordWallEntry } from '../lib/festivalStore';
-import { hasInappropriateContent } from '../lib/moderation';
+import { formatArabicDate, hasInappropriateContent } from '../lib/moderation';
 import { OrnamentHeader } from './OrnamentHeader';
 import type { WordWallRecord } from '../types';
 
@@ -246,6 +246,46 @@ export function WordWallView({
           </button>
         </form>
       </div>
+
+      {/* All Visitor Comments & Words */}
+      <section className="mt-14 pt-10 border-t border-[#DFD3C0]">
+        <h3 className="font-display text-3xl font-bold text-[#6E2133] mb-6">
+          جميع التعليقات والكلمات المشاركة ({words.length})
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {words.map((entry) => (
+            <article
+              key={entry.id}
+              className="bg-white border border-[#EDE5D8] p-6 flex flex-col justify-between hover:border-[#B08A42] transition-colors"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h4 className="font-display text-3xl font-bold text-[#6E2133]">
+                    {entry.word}
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => handleLike(entry)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#EDE5D8] text-xs text-[#6E2133] hover:bg-[#6E2133] hover:text-[#FBF8F3] hover:border-[#6E2133] transition-colors shrink-0 cursor-pointer"
+                  >
+                    <Heart className="w-3.5 h-3.5" />
+                    <span className="tabular-nums">{entry.likes}</span>
+                  </button>
+                </div>
+                {entry.reason && (
+                  <p className="text-sm text-[#231B16] leading-relaxed">
+                    {entry.reason}
+                  </p>
+                )}
+              </div>
+              <div className="mt-4 pt-3 border-t border-[#EDE5D8] flex items-center justify-between text-xs text-[#817264]">
+                <span>{entry.author || 'زائر محب للعربية'}</span>
+                <span>{formatArabicDate(entry.createdAtMs)}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

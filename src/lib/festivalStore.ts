@@ -148,29 +148,30 @@ export async function fetchApprovedSubmissions(): Promise<SubmissionRecord[]> {
   try {
     const q = query(
       collection(db, 'submissions'),
-      where('status', '==', 'approved'),
-      orderBy('createdAt', 'desc'),
-      limit(60)
+      where('status', 'in', ['approved', 'pending']),
+      limit(200)
     );
     const snap = await getDocs(q);
-    const cloud: SubmissionRecord[] = snap.docs.map((d) => {
-      const data = d.data();
-      return {
-        id: d.id,
-        fullName: String(data.fullName || ''),
-        title: String(data.title || ''),
-        category: data.category as SubmissionCategory,
-        content: String(data.content || ''),
-        wordCount: Number(data.wordCount || 0),
-        status: 'approved',
-        referenceCode: String(data.referenceCode || d.id),
-        createdAtMs: toMillis(data.createdAt),
-        source: 'cloud',
-      };
-    });
+    const cloud: SubmissionRecord[] = snap.docs
+      .map((d) => {
+        const data = d.data();
+        return {
+          id: d.id,
+          fullName: String(data.fullName || ''),
+          title: String(data.title || ''),
+          category: data.category as SubmissionCategory,
+          content: String(data.content || ''),
+          wordCount: Number(data.wordCount || 0),
+          status: (data.status === 'pending' ? 'pending' : 'approved') as SubmissionRecord['status'],
+          referenceCode: String(data.referenceCode || d.id),
+          createdAtMs: toMillis(data.createdAt),
+          source: 'cloud' as const,
+        };
+      })
+      .sort((a, b) => b.createdAtMs - a.createdAtMs);
     return [...cloud, ...INITIAL_APPROVED_SUBMISSIONS];
   } catch (error) {
-    console.warn('Loading approved submissions fallback:', error);
+    console.warn('Loading public submissions fallback:', error);
     return INITIAL_APPROVED_SUBMISSIONS;
   }
 }

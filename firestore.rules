@@ -178,10 +178,10 @@ service cloud.firestore {
     }
 
     // Creative Writing Submissions:
-    // Public can submit with status='pending' only; public can only read/list approved entries.
+    // Public can submit with status='pending' only; public can read/list approved and pending entries (rejected entries remain admin-only).
     match /submissions/{submissionId} {
-      allow get: if isValidId(submissionId) && (existing().status == 'approved' || isAdmin());
-      allow list: if resource.data.status == 'approved' || isAdmin();
+      allow get: if isValidId(submissionId) && (existing().status in ['approved', 'pending'] || isAdmin());
+      allow list: if resource.data.status in ['approved', 'pending'] || isAdmin();
       allow create: if isValidId(submissionId)
         && isValidSubmission(incoming())
         && incoming().status == 'pending'

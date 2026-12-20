@@ -223,9 +223,23 @@ function FestivalApp() {
         {section === 'submit' && (
           <SubmitView
             approvedSubmissions={approvedSubmissions}
-            onSubmissionCreated={() => {
+            wordWall={wordWall}
+            onWordAdded={(entry) => {
+              setWordWall((prev) => [entry, ...prev]);
+              showToast('تمت إضافة تعليقك إلى لوحة المشاركات.');
+            }}
+            onWordLiked={(id) =>
+              setWordWall((prev) =>
+                prev.map((w) => (w.id === id ? { ...w, likes: w.likes + 1 } : w))
+              )
+            }
+            onSubmissionCreated={(created) => {
+              setApprovedSubmissions((prev) => [
+                created,
+                ...prev.filter((s) => s.id !== created.id),
+              ]);
               setStats((prev) => ({ ...prev, totalSubmissions: prev.totalSubmissions + 1 }));
-              showToast('تم استلام مشاركتك وحفظها بنجاح.');
+              showToast('تم استلام مشاركتك وظهرت الآن في لوحة المشاركات.');
             }}
             onCertificateIssued={(cert) => {
               setActiveCertificate(cert);
